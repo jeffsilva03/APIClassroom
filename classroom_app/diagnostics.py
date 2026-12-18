@@ -25,7 +25,7 @@ class MCPDiagnosticsMiddleware:
         rpc = "nao_inspecionado"
         headers = dict(scope.get("headers", []))
         auth = "auth_presente" if b"authorization" in headers else "auth_ausente"
-        origin = {None: "origin_ausente", b"https://chatgpt.com": "origin_chatgpt", b"https://chat.openai.com": "origin_chatgpt_legado"}.get(headers.get(b"origin"), "origin_outro")
+        origin = {None: "origin_ausente", b"https://chatgpt.com": "origin_chatgpt", b"https://chat.openai.com": "origin_chatgpt_legado", b"https://claude.ai": "origin_claude"}.get(headers.get(b"origin"), "origin_outro")
 
         async def observed_receive():
             nonlocal rpc
