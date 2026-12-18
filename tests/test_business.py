@@ -211,7 +211,7 @@ def test_rate_limit_and_origin(settings, google, signed):
         assert client.get("/disciplinas", headers=headers).status_code == 429
 
 
-@pytest.mark.parametrize("origin", [None, "http://testserver", "https://chatgpt.com", "https://chat.openai.com"])
+@pytest.mark.parametrize("origin", [None, "http://testserver", "https://chatgpt.com", "https://chat.openai.com", "https://claude.ai"])
 def test_mcp_wire_initialization_schemas_and_tool(settings, google, signed, origin):
     verifier, make = signed
     google.get.return_value = {"courses": [{"id": "1", "name": "Teste unitário", "courseState": "ACTIVE"}]}
@@ -239,7 +239,7 @@ def test_mcp_wire_initialization_schemas_and_tool(settings, google, signed, orig
         assert failure["structuredContent"]["erro"]["codigo"] == "arquivo_nao_vinculado"
 
 
-@pytest.mark.parametrize("origin", ["https://evil.example", "https://chatgpt.com.evil.example", "https://chatgpt.com:444", "null", ""])
+@pytest.mark.parametrize("origin", ["https://evil.example", "https://chatgpt.com.evil.example", "https://chatgpt.com:444", "https://claude.ai.evil.example", "https://claude.ai:444", "null", ""])
 def test_mcp_rejects_untrusted_origins(settings, google, signed, origin):
     verifier, make = signed
     with TestClient(create_app(settings, google, verifier)) as client:

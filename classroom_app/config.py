@@ -48,4 +48,4 @@ class Settings:
     @property
     def allowed_origins(self):
         # Mesma política no middleware OAuth e no transporte MCP; sem curingas.
-        return [self.public_url, "https://chatgpt.com", "https://chat.openai.com"]
+        return [self.public_url, "https://chatgpt.com", "https://chat.openai.com", "https://claude.ai"]
